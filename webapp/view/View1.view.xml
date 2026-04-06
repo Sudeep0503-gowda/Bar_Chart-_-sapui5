@@ -1,0 +1,61 @@
+<mvc:View controllerName="mini2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+     <VBox class="sapUiSmallMargin">
+
+        <!-- FORM -->
+        <f:SimpleForm
+            visible="{= !${viewState>/formSubmitted} }"
+            editable="true"
+            layout="ResponsiveGridLayout">
+
+            <f:content>
+
+                <!-- Name -->
+                <Label text="Name" />
+                <Input value="{candidate>/Name}" placeholder="Enter your name" />
+
+                <!-- Primary Skill -->
+                <Label text="Primary Skill" />
+                <Select selectedKey="{candidate>/PrimarySkill}">
+                    <items>
+                        <core:Item key="UI5" text="UI5" xmlns:core="sap.ui.core"/>
+                        <core:Item key="Node.js" text="Node.js" xmlns:core="sap.ui.core"/>
+                        <core:Item key="Java" text="Java" xmlns:core="sap.ui.core"/>
+                    </items>
+                </Select>
+
+                <!-- Experience -->
+                <Label text="Years of Experience" />
+                <Input type="Number" value="{candidate>/YearsOfExperience}" />
+
+                <!-- Dynamic MessageStrip -->
+                <MessageStrip
+                    text="Senior track modules will be unlocked."
+                    type="Information"
+                    showIcon="true"
+                    visible="{= ${candidate>/YearsOfExperience} > 3 }" />
+
+                <!-- Terms -->
+                <Label text="Accept Terms" />
+                <CheckBox selected="{candidate>/TermsAccepted}" text="I accept Terms & Conditions" />
+
+                <!-- Submit Button -->
+                <Button
+                    text="Submit Registration"
+                    press="onSubmit"
+                    enabled="{= ${candidate>/Name} !== '' && ${candidate>/TermsAccepted} === true }" />
+
+            </f:content>
+        </f:SimpleForm>
+
+        <!-- SUCCESS MESSAGE -->
+        <MessageStrip
+            text="Welcome to the Team!"
+            type="Success"
+            showIcon="true"
+            visible="{viewState>/formSubmitted}" />
+
+    </VBox>
+</mvc:View>
